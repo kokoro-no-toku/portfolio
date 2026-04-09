@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nail Atelier Lune | 大阪・北堀江</title>
+<meta name="description" content="大阪・北堀江のプライベートネイルサロン。ジェルネイル・アート・ケア専門。完全予約制・一人サロン。">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#c4927a;
+  --rose-light:#fdf5f2;
+  --rose-mid:#e8c4b8;
+  --marble:#f9f5f2;
+  --text:#2a1f1a;
+  --text-sub:#7a6a65;
+  --text-light:#b0a09a;
+  --border:rgba(180,140,120,0.12);
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--marble);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:var(--rose)}
+
+header{
+  background:rgba(249,245,242,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 2.5rem;height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.08em;color:var(--text)}
+.logo-sub{font-size:10px;letter-spacing:.2em;color:var(--text-light);display:block;margin-top:1px;font-family:'Noto Sans JP',sans-serif}
+nav{display:flex;gap:2.5rem;align-items:center}
+nav a{font-size:13px;color:var(--text-sub);letter-spacing:.04em;transition:color .2s}
+nav a:hover{color:var(--rose)}
+.nav-cta{background:var(--text);color:#fff !important;padding:9px 22px;font-size:13px;letter-spacing:.06em;transition:opacity .2s !important}
+.nav-cta:hover{opacity:.75 !important}
+
+.hero{position:relative;height:92vh;min-height:580px;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('nail_hero.jpg');background-size:cover;background-position:center top;filter:brightness(0.82)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,10,0.75) 0%,rgba(20,12,10,0.2) 50%,rgba(20,12,10,0.05) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 5rem 5rem;max-width:700px}
+.hero-en{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.35em;color:rgba(255,255,255,0.55);margin-bottom:1.25rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,58px);font-weight:600;line-height:1.3;color:#fff;margin-bottom:1.25rem}
+.hero h1 em{font-style:italic;color:#e8c4b8}
+.hero-desc{font-size:14px;color:rgba(255,255,255,0.68);line-height:2;margin-bottom:2.5rem;font-weight:300;max-width:420px}
+.btn-light{display:inline-block;background:#fff;color:var(--text);padding:13px 36px;font-size:13px;font-weight:500;letter-spacing:.06em;transition:opacity .2s}
+.btn-light:hover{opacity:.88}
+.btn-outline-w{display:inline-block;border:1px solid rgba(255,255,255,0.4);color:rgba(255,255,255,0.85);padding:12px 28px;font-size:13px;letter-spacing:.04em;margin-left:12px;transition:border-color .2s}
+.btn-outline-w:hover{border-color:#fff;color:#fff}
+
+.strip{background:var(--text);display:flex;justify-content:center}
+.strip-item{padding:1.4rem 3rem;text-align:center;border-right:1px solid rgba(255,255,255,0.08);flex:1;max-width:220px}
+.strip-item:last-child{border-right:none}
+.strip-num{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff}
+.strip-label{font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,0.4);margin-top:3px}
+
+.container{max-width:940px;margin:0 auto;padding:0 2rem}
+section{padding:5rem 0;border-bottom:1px solid var(--border)}
+.sec-en{font-size:10px;letter-spacing:.35em;color:var(--rose);margin-bottom:.4rem}
+.sec-ja{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.5vw,36px);font-weight:600;line-height:1.4;margin-bottom:.75rem}
+.sec-sub{font-size:13px;color:var(--text-sub);line-height:1.9;font-weight:300}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img{position:relative;aspect-ratio:3/4;overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img::after{content:'';position:absolute;inset:0;border:1px solid rgba(196,146,122,0.3)}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.6;margin-bottom:1.25rem}
+.about-text p{font-size:13px;color:var(--text-sub);line-height:2;margin-bottom:1rem;font-weight:300}
+.points{list-style:none;margin-top:1.5rem;display:flex;flex-direction:column;gap:10px}
+.points li{font-size:13px;display:flex;align-items:center;gap:10px}
+.points li::before{content:'';width:16px;height:1px;background:var(--rose-mid);flex-shrink:0}
+
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.menu-card{background:var(--white);padding:2.25rem 1.75rem;transition:background .2s}
+.menu-card:hover{background:var(--rose-light)}
+.menu-card.pick{background:var(--rose-light)}
+.menu-no{font-size:10px;letter-spacing:.2em;color:var(--text-light);margin-bottom:1rem}
+.menu-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-bottom:.2rem}
+.menu-en{font-size:10px;letter-spacing:.15em;color:var(--text-light);margin-bottom:1rem}
+.menu-price{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--rose);margin-bottom:.2rem}
+.menu-price small{font-size:12px;font-weight:400;color:var(--text-light);font-family:'Noto Sans JP',sans-serif}
+.menu-time{font-size:11px;color:var(--text-light);margin-bottom:1.25rem}
+.menu-items{list-style:none;font-size:12px;color:var(--text-sub);line-height:2.2;border-top:1px solid var(--border);padding-top:1rem;font-weight:300}
+
+.voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.voice-card{background:var(--white);padding:1.75rem;border:1px solid var(--border)}
+.stars{color:var(--rose-mid);font-size:13px;letter-spacing:2px;margin-bottom:1rem}
+.voice-q{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--rose-light);line-height:.8;margin-bottom:.5rem}
+.voice-body{font-size:13px;line-height:1.9;color:var(--text);margin-bottom:1.25rem;font-weight:300}
+.voice-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:1rem}
+.voice-name{font-size:11px;color:var(--text-light)}
+.voice-tag{font-size:10px;background:var(--rose-light);color:var(--rose);padding:3px 10px;letter-spacing:.04em}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.info-rows{display:flex;flex-direction:column}
+.info-row{display:flex;gap:1.25rem;padding:.85rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.info-row:last-child{border-bottom:none}
+.info-key{font-size:10px;letter-spacing:.1em;color:var(--text-light);min-width:68px;padding-top:4px;font-weight:500}
+.info-val{font-size:13px;line-height:1.8;font-weight:300}
+.sns-box{background:var(--white);border:1px solid var(--border);padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center}
+.sns-box p{font-size:13px;color:var(--text-sub);line-height:1.8;font-weight:300}
+.btn-rose{display:inline-block;background:var(--rose);color:#fff;padding:12px 32px;font-size:13px;letter-spacing:.06em;transition:opacity .2s}
+.btn-rose:hover{opacity:.82}
+
+.cta-wrap{padding:5rem 0}
+.cta-inner{background:var(--text);padding:4rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.cta-en{font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,0.35);margin-bottom:.6rem}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#fff;line-height:1.5;margin-bottom:.75rem}
+.cta-desc{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.9;font-weight:300}
+.cta-right{display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0}
+.cta-label{font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,0.35)}
+.cta-handle{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;white-space:nowrap}
+.btn-cta{display:inline-block;background:#fff;color:var(--text);padding:13px 36px;font-size:13px;letter-spacing:.06em;font-weight:500;transition:opacity .2s;white-space:nowrap}
+.btn-cta:hover{opacity:.88;color:var(--text)}
+.cta-note{font-size:10px;color:rgba(255,255,255,0.3)}
+
+footer{text-align:center;padding:2.5rem;font-size:11px;color:var(--text-light);border-top:1px solid var(--border);letter-spacing:.08em}
+@media(max-width:768px){
+  nav a:not(.nav-cta){display:none}
+  .hero-content{padding:0 2rem 3rem}
+  .about-grid,.menu-grid,.voice-grid,.info-grid,.cta-inner{grid-template-columns:1fr}
+  .strip{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">Nail Atelier Lune
+      <span class="logo-sub">KITA-HORIE, OSAKA</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#voice">Voice</a>
+    <a href="#access">Access</a>
+    <a href="#contact" class="nav-cta">Reservation</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-en">NAIL ATELIER LUNE — OSAKA</div>
+    <h1>爪先から、<br><em>美しさを</em><br>まとう。</h1>
+    <p class="hero-desc">北堀江のプライベートサロン。<br>あなたの指先に、特別なひとときを。</p>
+    <a href="#contact" class="btn-light">ご予約はこちら</a>
+    <a href="#menu" class="btn-outline-w">メニューを見る</a>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-item"><div class="strip-num">完全個室</div><div class="strip-label">PRIVATE ROOM</div></div>
+  <div class="strip-item"><div class="strip-num">¥6,600〜</div><div class="strip-label">GEL NAIL</div></div>
+  <div class="strip-item"><div class="strip-num">低アレルゲン</div><div class="strip-label">GENTLE GEL</div></div>
+  <div class="strip-item"><div class="strip-num">Instagram</div><div class="strip-label">@nail_atelier_lune</div></div>
+</div>
+
+<div class="container">
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img"><img src="nail_hero.jpg" alt="ネイル施術"></div>
+      <div class="about-text">
+        <div style="margin-bottom:2rem">
+          <div class="sec-en">ABOUT</div>
+          <h2 class="sec-ja">一対一の時間で、<br>丁寧に向き合う。</h2>
+        </div>
+        <p>当サロンはオーナー一人が全施術を担当する、完全プライベートサロンです。他のお客様の目を気にせず、ゆったりとした空間でお過ごしいただけます。</p>
+        <p>使用するジェルはすべて低アレルゲン処方。爪へのやさしさと、美しい仕上がりを両立します。</p>
+        <ul class="points">
+          <li>完全一人サロン・完全個室</li>
+          <li>低アレルゲンジェル使用</li>
+          <li>オフ代込みのわかりやすい料金</li>
+          <li>Instagram でデザイン実績多数公開中</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div style="margin-bottom:3rem">
+      <div class="sec-en">MENU</div>
+      <h2 class="sec-ja">メニュー</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-no">— 01</div>
+        <div class="menu-name">Gel Nail</div>
+        <div class="menu-en">COLOUR / GRADATION / ART</div>
+        <div class="menu-price">¥6,600〜<small>（税込）</small></div>
+        <div class="menu-time">90〜120分　オフ込み</div>
+        <ul class="menu-items">
+          <li>カラー・グラデーション・アート対応</li>
+          <li>デザイン相談無料</li>
+          <li>オフ代込み</li>
+        </ul>
+      </div>
+      <div class="menu-card pick">
+        <div class="menu-no">— 02</div>
+        <div class="menu-name">Hand Care</div>
+        <div class="menu-en">CUTICLE CARE + TREATMENT</div>
+        <div class="menu-price">¥3,300〜<small>（税込）</small></div>
+        <div class="menu-time">45分</div>
+        <ul class="menu-items">
+          <li>甘皮ケア</li>
+          <li>保湿トリートメント</li>
+          <li>初めての方におすすめ</li>
+        </ul>
+      </div>
+      <div class="menu-card">
+        <div class="menu-no">— 03</div>
+        <div class="menu-name">Full Set</div>
+        <div class="menu-en">GEL + HAND CARE</div>
+        <div class="menu-price">¥9,900〜<small>（税込）</small></div>
+        <div class="menu-time">150分</div>
+        <ul class="menu-items">
+          <li>ジェルネイル＋ハンドケアセット</li>
+          <li>特別な日の前に</li>
+          <li>最もお得なコース</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div style="margin-bottom:3rem">
+      <div class="sec-en">VOICE</div>
+      <h2 class="sec-ja">お客様の声</h2>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="stars">★★★★★</div>
+        <div class="voice-q">"</div>
+        <div class="voice-body">デザインの相談に丁寧に乗ってもらえて、想像以上の仕上がりに大満足です。完全個室なのでリラックスできました。</div>
+        <div class="voice-foot"><div class="voice-name">20代・女性</div><div class="voice-tag">ジェルネイル</div></div>
+      </div>
+      <div class="voice-card">
+        <div class="stars">★★★★★</div>
+        <div class="voice-q">"</div>
+        <div class="voice-body">爪が薄くてジェルが心配でしたが、低アレルゲンのジェルで安心してお願いできました。仕上がりもとてもきれいです。</div>
+        <div class="voice-foot"><div class="voice-name">30代・女性</div><div class="voice-tag">ハンドケア</div></div>
+      </div>
+      <div class="voice-card">
+        <div class="stars">★★★★★</div>
+        <div class="voice-q">"</div>
+        <div class="voice-body">結婚式前にフルセットをお願いしました。当日まで崩れず、ゲストからもほめてもらえました！また絶対来ます。</div>
+        <div class="voice-foot"><div class="voice-name">20代・女性</div><div class="voice-tag">フルセット</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access">
+    <div style="margin-bottom:3rem">
+      <div class="sec-en">ACCESS</div>
+      <h2 class="sec-ja">アクセス・営業情報</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-rows">
+        <div class="info-row"><div class="info-key">住所</div><div class="info-val">大阪府大阪市西区北堀江〇-〇-〇</div></div>
+        <div class="info-row"><div class="info-key">アクセス</div><div class="info-val">地下鉄四つ橋線「四ツ橋駅」徒歩5分</div></div>
+        <div class="info-row"><div class="info-key">Instagram</div><div class="info-val">@nail_atelier_lune</div></div>
+        <div class="info-row"><div class="info-key">営業時間</div><div class="info-val">10:00〜19:00（最終受付17:00）</div></div>
+        <div class="info-row"><div class="info-key">定休日</div><div class="info-val">火・水曜日</div></div>
+        <div class="info-row"><div class="info-key">予約方法</div><div class="info-val">Instagram DM またはLINEにて</div></div>
+      </div>
+      <div class="sns-box">
+        <p>施術事例はInstagramで<br>随時更新しています。<br>デザインの参考にどうぞ。</p>
+        <a href="#" class="btn-rose">Instagram を見る</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="container">
+  <div class="cta-wrap" id="contact">
+    <div class="cta-inner">
+      <div>
+        <div class="cta-en">RESERVATION</div>
+        <div class="cta-title">ご予約・お問い合わせ</div>
+        <div class="cta-desc">Instagram DM またはLINEにてお気軽にご連絡ください。<br>初めての方も大歓迎です。デザインのご相談もお気軽に。</div>
+      </div>
+      <div class="cta-right">
+        <div class="cta-label">Instagram</div>
+        <div class="cta-handle">@nail_atelier_lune</div>
+        <a href="#" class="btn-cta">Instagram DM で予約する</a>
+        <div class="cta-note">通常1営業日以内にご返信します</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><p>&copy; 2025 Nail Atelier Lune. All rights reserved. | 大阪市西区北堀江</p></footer>
+</body>
+</html>

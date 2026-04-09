@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUNK COFFEE | 名古屋・栄のスペシャルティコーヒー</title>
+<meta name="description" content="名古屋・栄のスペシャルティコーヒーカフェ。自家焙煎・シングルオリジン。居心地のよい緑あふれる空間。">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brown:#6b4a2a;
+  --brown-light:#f5ede0;
+  --brown-mid:#c49a6a;
+  --green:#3d5a3e;
+  --cream:#faf7f2;
+  --text:#1e1510;
+  --text-sub:#6a5a48;
+  --text-light:#a08870;
+  --border:rgba(107,74,42,0.1);
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:var(--brown)}
+
+header{background:rgba(250,247,242,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2.5rem;height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:.06em;color:var(--text)}
+.logo-sub{font-size:10px;letter-spacing:.18em;color:var(--text-light);display:block;margin-top:1px;font-family:'Noto Sans JP',sans-serif}
+nav{display:flex;gap:2.5rem;align-items:center}
+nav a{font-size:13px;color:var(--text-sub);transition:color .2s;letter-spacing:.04em}
+nav a:hover{color:var(--brown)}
+.nav-cta{background:var(--brown);color:#fff !important;padding:8px 20px;font-size:13px;letter-spacing:.06em;transition:opacity .2s !important}
+.nav-cta:hover{opacity:.78 !important}
+
+.hero{position:relative;height:90vh;min-height:560px;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('cafe_hero.jpg');background-size:cover;background-position:center;filter:brightness(0.75)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(120deg,rgba(15,10,5,0.78) 0%,rgba(15,10,5,0.3) 60%,rgba(15,10,5,0.05) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 5rem;max-width:620px}
+.hero-tag{font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,0.5);margin-bottom:1.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-height:1.25;color:#fff;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--brown-mid)}
+.hero-desc{font-size:14px;color:rgba(255,255,255,0.65);line-height:2;margin-bottom:2.5rem;font-weight:300;max-width:380px}
+.btn-w{display:inline-block;background:#fff;color:var(--brown);padding:13px 36px;font-size:13px;font-weight:500;letter-spacing:.06em;transition:opacity .2s}
+.btn-w:hover{opacity:.88}
+.btn-ow{display:inline-block;border:1px solid rgba(255,255,255,0.38);color:rgba(255,255,255,0.82);padding:12px 28px;font-size:13px;letter-spacing:.04em;margin-left:12px;transition:border-color .2s}
+.btn-ow:hover{border-color:#fff;color:#fff}
+
+.strip{background:var(--brown);display:flex;justify-content:center}
+.strip-item{padding:1.3rem 3rem;text-align:center;border-right:1px solid rgba(255,255,255,0.1);flex:1;max-width:220px}
+.strip-item:last-child{border-right:none}
+.strip-val{font-family:'Playfair Display',serif;font-size:18px;color:#fff}
+.strip-label{font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,0.4);margin-top:2px}
+
+.container{max-width:940px;margin:0 auto;padding:0 2rem}
+section{padding:5rem 0;border-bottom:1px solid var(--border)}
+.sec-en{font-size:10px;letter-spacing:.35em;color:var(--brown-mid);margin-bottom:.4rem}
+.sec-ja{font-family:'Playfair Display',serif;font-size:clamp(22px,3.5vw,32px);line-height:1.4;margin-bottom:.75rem}
+.sec-sub{font-size:13px;color:var(--text-sub);line-height:1.9;font-weight:300}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img{position:relative;aspect-ratio:4/5;overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-text h2{font-family:'Playfair Display',serif;font-size:26px;line-height:1.5;margin-bottom:1.25rem}
+.about-text p{font-size:13px;color:var(--text-sub);line-height:2.1;margin-bottom:1rem;font-weight:300}
+
+.menu-section{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.menu-col h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.menu-items{display:flex;flex-direction:column;gap:0}
+.menu-item{display:flex;align-items:baseline;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--border)}
+.menu-item:last-child{border-bottom:none}
+.menu-item-left{}
+.item-name{font-size:15px;font-weight:400}
+.item-desc{font-size:11px;color:var(--text-light);margin-top:2px;font-weight:300}
+.item-price{font-family:'Playfair Display',serif;font-size:18px;color:var(--brown);white-space:nowrap;margin-left:1rem}
+
+.story-box{background:var(--brown-light);padding:3rem;border-left:2px solid var(--brown-mid)}
+.story-box p{font-size:14px;color:var(--text-sub);line-height:2.2;margin-bottom:1rem;font-weight:300}
+.story-box p:last-child{margin-bottom:0}
+.story-sign{font-family:'Playfair Display',serif;font-size:18px;color:var(--brown);text-align:right;margin-top:1.5rem}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.info-rows{display:flex;flex-direction:column}
+.info-row{display:flex;gap:1.25rem;padding:.85rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.info-row:last-child{border-bottom:none}
+.info-key{font-size:10px;letter-spacing:.1em;color:var(--text-light);min-width:70px;padding-top:4px}
+.info-val{font-size:13px;line-height:1.8;font-weight:300}
+.map-box{background:var(--brown-light);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:12px;color:var(--text-sub);border:1px solid var(--border)}
+
+.cta-wrap{padding:5rem 0}
+.cta-inner{background:var(--text);padding:4rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.cta-en{font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,0.3);margin-bottom:.6rem}
+.cta-title{font-family:'Playfair Display',serif;font-size:28px;color:#fff;line-height:1.5;margin-bottom:.75rem}
+.cta-desc{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.9;font-weight:300}
+.cta-right{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.cta-tel{font-family:'Playfair Display',serif;font-size:26px;color:#fff;white-space:nowrap}
+.btn-cta{display:inline-block;background:#fff;color:var(--brown);padding:13px 36px;font-size:13px;font-weight:500;letter-spacing:.06em;transition:opacity .2s;white-space:nowrap}
+.btn-cta:hover{opacity:.88;color:var(--brown)}
+.cta-note{font-size:10px;color:rgba(255,255,255,0.3)}
+
+footer{text-align:center;padding:2.5rem;font-size:11px;color:var(--text-light);border-top:1px solid var(--border);letter-spacing:.08em}
+@media(max-width:768px){
+  nav a:not(.nav-cta){display:none}
+  .hero-content{padding:0 2rem}
+  .about-grid,.menu-section,.info-grid,.cta-inner{grid-template-columns:1fr}
+  .strip{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">TRUNK COFFEE
+      <span class="logo-sub">SPECIALTY COFFEE, NAGOYA</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#story">Story</a>
+    <a href="#access">Access</a>
+    <a href="tel:052-000-0000" class="nav-cta">052-000-0000</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">SPECIALTY COFFEE — NAGOYA SAKAE</div>
+    <h1>一杯の豆が、<br><em>語りかける。</em></h1>
+    <p class="hero-desc">産地にこだわったシングルオリジンコーヒーと、<br>緑に包まれた居心地のよい空間。<br>あなたの一日に、特別な時間を。</p>
+    <a href="#menu" class="btn-w">メニューを見る</a>
+    <a href="#access" class="btn-ow">アクセス</a>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-item"><div class="strip-val">自家焙煎</div><div class="strip-label">HOUSE ROAST</div></div>
+  <div class="strip-item"><div class="strip-val">シングルオリジン</div><div class="strip-label">SINGLE ORIGIN</div></div>
+  <div class="strip-item"><div class="strip-val">¥550〜</div><div class="strip-label">COFFEE</div></div>
+  <div class="strip-item"><div class="strip-val">8:00 OPEN</div><div class="strip-label">MORNING AVAILABLE</div></div>
+</div>
+
+<div class="container">
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img"><img src="cafe_hero.jpg" alt="コーヒー"></div>
+      <div class="about-text">
+        <div style="margin-bottom:2rem">
+          <div class="sec-en">ABOUT</div>
+          <h2 class="sec-ja">豆の個性を、<br>まっすぐ届ける。</h2>
+        </div>
+        <p>TRUNK COFFEEは、産地と農家にこだわって仕入れたコーヒー豆を、店内で丁寧に焙煎するスペシャルティコーヒーショップです。</p>
+        <p>エチオピア、コロンビア、グアテマラ……それぞれの豆が持つ個性を引き出すために、焙煎度と抽出方法を一杯ごとに調整しています。</p>
+        <p>植物に囲まれた居心地のよい空間で、ゆっくりとした時間をお過ごしください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div style="margin-bottom:3rem">
+      <div class="sec-en">MENU</div>
+      <h2 class="sec-ja">Menu</h2>
+    </div>
+    <div class="menu-section">
+      <div class="menu-col">
+        <h3>Coffee</h3>
+        <div class="menu-items">
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">エスプレッソ</div><div class="item-desc">Espresso</div></div><div class="item-price">¥480</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">カフェラテ</div><div class="item-desc">Café Latte — H / I</div></div><div class="item-price">¥580</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">ハンドドリップ</div><div class="item-desc">Hand Drip — 本日のシングルオリジン</div></div><div class="item-price">¥650〜</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">アイスコーヒー</div><div class="item-desc">Iced Black</div></div><div class="item-price">¥550</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">カプチーノ</div><div class="item-desc">Cappuccino</div></div><div class="item-price">¥580</div></div>
+        </div>
+      </div>
+      <div class="menu-col">
+        <h3>Food</h3>
+        <div class="menu-items">
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">モーニングセット</div><div class="item-desc">〜11:00 トースト＋サラダ＋ゆで卵</div></div><div class="item-price">¥880</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">バナナケーキ</div><div class="item-desc">自家製・毎朝焼きたて</div></div><div class="item-price">¥480</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">スコーン</div><div class="item-desc">プレーン / チョコ</div></div><div class="item-price">¥380</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">クロワッサン</div><div class="item-desc">近隣ベーカリー提携</div></div><div class="item-price">¥320</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="item-name">コーヒー豆（100g）</div><div class="item-desc">テイクアウト販売</div></div><div class="item-price">¥980〜</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div style="margin-bottom:3rem">
+      <div class="sec-en">STORY</div>
+      <h2 class="sec-ja">Story</h2>
+    </div>
+    <div class="story-box">
+      <p>「コーヒーって、こんなに違うんだ」——初めてスペシャルティコーヒーを口にしたとき、そう思いました。フルーティーな酸味、チョコレートのような甘み、フローラルな香り。豆の産地や精製方法によって、一杯のコーヒーは驚くほど多彩な表情を見せます。</p>
+      <p>その感動をそのままお届けしたくて、TRUNK COFFEEを始めました。農家さんの仕事を尊重し、豆の個性を引き出す焙煎を追求する。シンプルだけど、ひたむきに。</p>
+      <div class="story-sign">— オーナー 中村 拓也</div>
+    </div>
+  </section>
+
+  <section id="access">
+    <div style="margin-bottom:3rem">
+      <div class="sec-en">ACCESS</div>
+      <h2 class="sec-ja">Access</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-rows">
+        <div class="info-row"><div class="info-key">住所</div><div class="info-val">愛知県名古屋市中区栄〇-〇-〇</div></div>
+        <div class="info-row"><div class="info-key">アクセス</div><div class="info-val">地下鉄東山線「栄駅」8番出口より徒歩4分</div></div>
+        <div class="info-row"><div class="info-key">電話</div><div class="info-val">052-000-0000</div></div>
+        <div class="info-row"><div class="info-key">営業時間</div><div class="info-val">8:00〜19:00（モーニング〜11:00）</div></div>
+        <div class="info-row"><div class="info-key">定休日</div><div class="info-val">火曜日</div></div>
+        <div class="info-row"><div class="info-key">席数</div><div class="info-val">20席（テラス席あり）</div></div>
+      </div>
+      <div class="map-box" style="border-radius:4px">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="17" r="7" stroke="#6b4a2a" stroke-width="1.2"/>
+          <path d="M20 40 C20 40 6 28 6 17 a14 14 0 0 1 28 0 C34 28 20 40 20 40Z" stroke="#6b4a2a" stroke-width="1.2" fill="none"/>
+        </svg>
+        <span>地図はここに表示されます</span>
+        <span style="font-size:11px;color:var(--text-light)">Google マップを埋め込み可能</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="container">
+  <div class="cta-wrap">
+    <div class="cta-inner">
+      <div>
+        <div class="cta-en">VISIT</div>
+        <div class="cta-title">あなたの一日に、<br>特別な一杯を。</div>
+        <div class="cta-desc">テイクアウトも承っております。<br>コーヒー豆の店頭販売・オンライン販売も行っています。</div>
+      </div>
+      <div class="cta-right">
+        <div class="cta-note" style="color:rgba(255,255,255,0.35);font-size:10px;letter-spacing:.1em">TEL</div>
+        <div class="cta-tel">052-000-0000</div>
+        <a href="tel:052-000-0000" class="btn-cta">電話する</a>
+        <div class="cta-note">営業時間 8:00〜19:00（火曜定休）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><p>&copy; 2025 TRUNK COFFEE. All rights reserved. | 名古屋市中区栄</p></footer>
+</body>
+</html>
