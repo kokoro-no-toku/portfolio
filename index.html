@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ウェブ制作ポートフォリオ | 遠藤 多恵子</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --gold: #c9a84c;
+    --light-gold: #e8c97a;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --gray: #888;
+    --dark: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ヘッダー */
+  header {
+    background: var(--navy);
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, transparent 60%);
+  }
+
+  header .label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+  }
+
+  header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--white);
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+  }
+
+  header .subtitle {
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+
+  .gold-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px auto;
+  }
+
+  /* PR動画セクション */
+  .video-section {
+    background: var(--navy);
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--white);
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+  }
+
+  .video-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .video-wrapper video {
+    width: 100%;
+    display: block;
+  }
+
+  /* 実績セクション */
+  .works-section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .works-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .works-header .section-label {
+    color: var(--gold);
+  }
+
+  .works-header .section-title {
+    color: var(--navy);
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 400;
+    letter-spacing: 2px;
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+
+  .work-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .work-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+
+  .work-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .work-info {
+    padding: 24px;
+    border-top: 2px solid var(--gold);
+  }
+
+  .work-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+
+  .work-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    color: var(--navy);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .work-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  .work-features {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .feature-tag {
+    font-size: 11px;
+    background: var(--cream);
+    color: var(--navy);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* サービスセクション */
+  .service-section {
+    background: var(--navy);
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .service-section .section-title {
+    color: var(--white);
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 48px auto 0;
+  }
+
+  .service-card {
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 36px 24px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .service-price {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+
+  .service-name {
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .service-list {
+    list-style: none;
+    text-align: left;
+  }
+
+  .service-list li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .service-list li::before {
+    content: '✓';
+    color: var(--gold);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* フッター */
+  footer {
+    background: var(--dark);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  footer .name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  footer .contact {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 2;
+  }
+
+  footer .contact a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px; }
+    .works-section { padding: 60px 20px; }
+    .service-section { padding: 60px 20px; }
+    footer { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header>
+  <div class="label">Web Creation Portfolio</div>
+  <h1>ウェブ制作<br>ポートフォリオ</h1>
+  <div class="gold-line"></div>
+  <div class="subtitle">遠藤 多恵子 ｜ アプリ開発・ホームページ制作</div>
+</header>
+
+<!-- PR動画 -->
+<section class="video-section">
+  <div class="section-label">Introduction</div>
+  <h2 class="section-title">サービス紹介動画</h2>
+  <div class="video-wrapper">
+    <video controls poster="">
+      <source src="hp_pr_video__1_.mp4" type="video/mp4">
+      お使いのブラウザは動画再生に対応していません。
+    </video>
+  </div>
+</section>
+
+<!-- 制作実績 -->
+<section class="works-section">
+  <div class="works-header">
+    <div class="section-label">Works</div>
+    <h2 class="section-title">制作実績</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="works-grid">
+
+    <a href="cafe_final.html" target="_blank" class="work-card">
+      <img src="cafe_hero.jpg" alt="カフェサイト" class="work-img">
+      <div class="work-info">
+        <div class="work-tag">Cafe</div>
+        <div class="work-title">カフェ・コーヒーショップ</div>
+        <div class="work-desc">温かみのあるデザインで店舗の雰囲気を表現。メニューや予約導線を整備。</div>
+        <div class="work-features">
+          <span class="feature-tag">SEO対策</span>
+          <span class="feature-tag">スマホ対応</span>
+          <span class="feature-tag">Google設定</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="izakaya_final.html" target="_blank" class="work-card">
+      <img src="izakaya_hero.jpg" alt="居酒屋サイト" class="work-img">
+      <div class="work-info">
+        <div class="work-tag">Izakaya</div>
+        <div class="work-title">居酒屋・和食店</div>
+        <div class="work-desc">食欲をそそる写真とレイアウトで来店動機を高める構成。</div>
+        <div class="work-features">
+          <span class="feature-tag">SEO対策</span>
+          <span class="feature-tag">スマホ対応</span>
+          <span class="feature-tag">Google設定</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="nail_final.html" target="_blank" class="work-card">
+      <img src="nail_hero.jpg" alt="ネイルサロンサイト" class="work-img">
+      <div class="work-info">
+        <div class="work-tag">Beauty</div>
+        <div class="work-title">ネイルサロン</div>
+        <div class="work-desc">上品で洗練されたデザインで高級感と親しみやすさを両立。</div>
+        <div class="work-features">
+          <span class="feature-tag">SEO対策</span>
+          <span class="feature-tag">スマホ対応</span>
+          <span class="feature-tag">Google設定</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="seikei_final.html" target="_blank" class="work-card">
+      <img src="hero.jpg" alt="整体院サイト" class="work-img">
+      <div class="work-info">
+        <div class="work-tag">Health</div>
+        <div class="work-title">整体院・リラクゼーション</div>
+        <div class="work-desc">清潔感と信頼感を重視したデザインで新規予約を促進。</div>
+        <div class="work-features">
+          <span class="feature-tag">SEO対策</span>
+          <span class="feature-tag">スマホ対応</span>
+          <span class="feature-tag">Google設定</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- サービス・料金 -->
+<section class="service-section">
+  <div class="section-label">Service & Price</div>
+  <h2 class="section-title">サービス・料金</h2>
+  <div class="gold-line" style="background:var(--gold);"></div>
+
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-price">15,000円〜</div>
+      <div class="service-name">修正・更新プラン</div>
+      <ul class="service-list">
+        <li>文字・画像の差し替え</li>
+        <li>レイアウト修正</li>
+        <li>フォーム設置</li>
+        <li>エラー修正</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-price">100,000円〜</div>
+      <div class="service-name">本格制作プラン（ライト）</div>
+      <ul class="service-list">
+        <li>1ページ・スマホ対応</li>
+        <li>SEO対策標準実装</li>
+        <li>Google設定サポート</li>
+        <li>修正3回まで無料</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-price">150,000円〜</div>
+      <div class="service-name">スタンダードプラン</div>
+      <ul class="service-list">
+        <li>最大3ページ</li>
+        <li>SEO・構造化データ</li>
+        <li>Google全設定込み</li>
+        <li>修正3回まで無料</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-price">お見積もり</div>
+      <div class="service-name">フルオーダープラン</div>
+      <ul class="service-list">
+        <li>ページ数制限なし</li>
+        <li>LP対応</li>
+        <li>ご要望に合わせて提案</li>
+        <li>詳細はご相談ください</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <div class="name">遠藤 多恵子</div>
+  <div class="gold-line"></div>
+  <div class="contact">
+    〒104-0061　東京都中央区銀座1-12-4 N&E BLD.6F<br>
+    <a href="mailto:kokoro010361113@gmail.com">kokoro010361113@gmail.com</a><br>
+    <a href="https://kokoro-no-toku.github.io/kokoro-website/" target="_blank">kokoro-no-toku.github.io/kokoro-website/</a>
+  </div>
+</footer>
+
+</body>
+</html>
